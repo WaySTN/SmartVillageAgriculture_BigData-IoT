@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "author": "Kelompok 1 - Smart Village Agriculture",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 10, "left": 10, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -105, "left": 245, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 80, "left": 260, "attrs": {} },
+    { "type": "wokwi-led", "id": "ledGreen", "top": -135, "left": -160, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "ledYellow", "top": -70, "left": -160, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "ledRed", "top": -5, "left": -160, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "ledPump", "top": 60, "left": -160, "attrs": { "color": "blue" } },
+    { "type": "wokwi-buzzer", "id": "buzzer1", "top": 145, "left": -160, "attrs": {} },
+    { "type": "wokwi-resistor", "id": "rGreen", "top": -122, "left": -85, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rYellow", "top": -57, "left": -85, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rRed", "top": 8, "left": -85, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rPump", "top": 73, "left": -85, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "esp:3V3", "dht1:VCC", "red", [] ],
+    [ "esp:GND.1", "dht1:GND", "black", [] ],
+    [ "esp:D15", "dht1:SDA", "green", [] ],
+
+    [ "esp:3V3", "pot1:VCC", "red", [] ],
+    [ "esp:GND.1", "pot1:GND", "black", [] ],
+    [ "esp:D34", "pot1:SIG", "orange", [] ],
+
+    [ "esp:D25", "rGreen:1", "green", [] ],
+    [ "rGreen:2", "ledGreen:A", "green", [] ],
+    [ "ledGreen:C", "esp:GND.1", "black", [] ],
+
+    [ "esp:D26", "rYellow:1", "gold", [] ],
+    [ "rYellow:2", "ledYellow:A", "gold", [] ],
+    [ "ledYellow:C", "esp:GND.1", "black", [] ],
+
+    [ "esp:D27", "rRed:1", "red", [] ],
+    [ "rRed:2", "ledRed:A", "red", [] ],
+    [ "ledRed:C", "esp:GND.1", "black", [] ],
+
+    [ "esp:D14", "rPump:1", "blue", [] ],
+    [ "rPump:2", "ledPump:A", "blue", [] ],
+    [ "ledPump:C", "esp:GND.1", "black", [] ],
+
+    [ "esp:D13", "buzzer1:1", "purple", [] ],
+    [ "buzzer1:2", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}

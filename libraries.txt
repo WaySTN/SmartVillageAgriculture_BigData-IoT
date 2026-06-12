@@ -1,0 +1,4 @@
+PubSubClient
+ArduinoJson@6
+DHT sensor library
+Adafruit Unified Sensor

@@ -1,0 +1,7 @@
+[wokwi]
+version = 1
+
+# Wokwi VS Code tidak melakukan compile otomatis.
+# Jalankan PlatformIO: Build dulu sampai file di bawah ini terbentuk.
+firmware = ".pio/build/esp32dev/firmware.bin"
+elf = ".pio/build/esp32dev/firmware.elf"

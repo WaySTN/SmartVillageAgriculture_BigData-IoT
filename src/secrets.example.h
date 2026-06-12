@@ -1,0 +1,6 @@
+#ifndef SECRETS_H
+#define SECRETS_H
+
+#define THINGSBOARD_TOKEN "GANTI_DENGAN_TOKEN_THINGSBOARD"
+
+#endif

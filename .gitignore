@@ -1,0 +1,8 @@
+.pio/
+.vscode/
+src/secrets.h
+src/secrets.local.h
+.env
+*.zip
+*.docx
+*.pdf
